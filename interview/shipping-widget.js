@@ -2,12 +2,6 @@
 
 
 
-  /* =============================
-
-     CREATE CONTAINER
-
-  ============================== */
-
   const container = document.createElement("div");
 
   container.id = "shipping-widget";
@@ -537,7 +531,7 @@
 
  
 
-    // -------- PICKUP PINCODE --------
+    //PICKUP PINCODE 
 
     if (!pickup) {
 
@@ -571,7 +565,7 @@
 
  
 
-    // -------- DELIVERY PINCODE --------
+    //  DELIVERY PINCODE
 
     if (!delivery) {
 
@@ -605,7 +599,7 @@
 
  
 
-    // -------- WEIGHT --------
+    //  WEIGHT 
 
     if (!weight || Number(weight) <= 0) {
 
@@ -649,7 +643,7 @@
 
  
 
-    // -------- PICKUP PINCODE --------
+    //  PICKUP PINCODE 
 
     if (!pickup) {
 
@@ -663,7 +657,7 @@
 
  
 
-    // format check
+    
 
     if (!/^[1-9][0-9]{5}$/.test(pickup)) {
 
@@ -707,7 +701,7 @@
 
  
 
-    // -------- WEIGHT --------
+    //  WEIGHT 
 
     if (!weight || Number(weight) <= 0) {
 
@@ -755,7 +749,7 @@ function calculateHaversineDistance(lat1, lon1, lat2, lon2) {
 
 
 
-// --- 2. The "Lookup" (API Call) ---
+
 
 async function getCoordinates(pincode) {
 
@@ -789,11 +783,11 @@ async function getCoordinates(pincode) {
 
 
 
-// --- 3. The Main Function You Call ---
+
 
 async function getDistance(pincode1, pincode2) {
 
-  // Step A: Convert PINs to Lat/Lon
+  
 
   const loc1 = await getCoordinates(pincode1);
 
@@ -1246,6 +1240,7 @@ if (e.target.classList.contains("reset-btn")) {
 
 
   });
+
 
 
 
