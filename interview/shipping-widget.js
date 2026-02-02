@@ -9,13 +9,6 @@
   document.body.appendChild(container);
 
 
-
-  /* =============================
-
-     HTML
-
-  ============================== */
-
   container.innerHTML = `
 
   
@@ -155,11 +148,6 @@
     </div>
 `;
 
-  /* =============================
-
-     CSS
-
-  ============================== */
 
   const style = document.createElement("style");
 
@@ -477,18 +465,6 @@
 
   document.head.appendChild(style);
 
-
-
-  /* =============================
-
-     VALIDATION FUNCTIONS
-
-  ============================== */
-
-
-
-
-
   async function checkPincode(pincode) {
 
     try {
@@ -563,10 +539,6 @@
 
     }
 
- 
-
-    //  DELIVERY PINCODE
-
     if (!delivery) {
 
       container.querySelector("#deliveryError").innerText = "Delivery pincode required";
@@ -596,10 +568,6 @@
       return false;
 
     }
-
- 
-
-    //  WEIGHT 
 
     if (!weight || Number(weight) <= 0) {
 
@@ -719,10 +687,6 @@
 
   }
 
- 
-
-  // --- 1. The "Formula" (Math) ---
-
 function calculateHaversineDistance(lat1, lon1, lat2, lon2) {
 
   const R = 6371; // Radius of Earth in KM
@@ -813,8 +777,6 @@ async function getDistance(pincode1, pincode2) {
 
   return  Number(km.toFixed(2));
 
-   // Returns string like "150.50"
-
 }
 
 
@@ -822,11 +784,6 @@ async function getDistance(pincode1, pincode2) {
 
 
 function calculateBillableWeight(weight, length, width, height) {
-
-
-
-  // if dimensions not provided → use actual weight
-
   if (!length || !width || !height) {
 
     console.log( "weight:",weight);
@@ -861,10 +818,6 @@ function calculateIndianShippingCost(W, D) {
 
   let D_addl = 0;
 
-
-
-  // -------- DISTANCE ZONE --------
-
   if (D <= 200) {
 
     D_first = 40;
@@ -898,38 +851,17 @@ function calculateIndianShippingCost(W, D) {
   }
 
 
-
-  // -------- WEIGHT SLABS --------
-
-  // Each 0.5 kg = 1 slab
-
   const slabs = Math.ceil(W * 2);
-
-
-
-  // -------- BASE COST --------
 
   const baseCost =
 
     D_first + ((slabs - 1) * D_addl);
 
-
-
-  // -------- ADD HANDLING --------
-
   const withHandling = baseCost + 50;
-
-
-
-  // -------- ADD GST --------
 
   const finalCost = withHandling * 1.18;
 
-
-
   console.log(finalCost);
-
-
 
   return Math.round(finalCost);
 
@@ -939,15 +871,10 @@ function calculateIndianShippingCost(W, D) {
 
 function calculateInternationalShippingCost(W, country) {
 
-
-
   let C_first = 0;
 
   let C_addl = 0;
 
-
-
-  // -------- COUNTRY RATE MAPPING --------
 
   switch (country) {
 
@@ -1046,20 +973,8 @@ function calculateInternationalShippingCost(W, country) {
 }
 
 
-
-
-
-  /* =============================
-
-     EVENT DELEGATION
-
-  ============================== */
-
   container.addEventListener("click", async function (e) {
 
-
-
-    // TAB SWITCH
 
     if (e.target.classList.contains("tab")) {
 
@@ -1082,9 +997,6 @@ function calculateInternationalShippingCost(W, country) {
     if (e.target.classList.contains("calc-dom")) {
 
       if (!(await validateDomestic())) return;
-
-
-
 
 
       const domesticData = {
@@ -1245,3 +1157,4 @@ if (e.target.classList.contains("reset-btn")) {
 
 
 })();
+
